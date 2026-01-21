@@ -68,3 +68,13 @@ async def websocket_endpoint(websocket: WebSocket):
         paired = pairs.pop(client_id, None)
         if paired:
             pairs.pop(paired, None)
+
+if __name__ == "__main__":
+    import os
+    import uvicorn
+
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8080))
+    )
